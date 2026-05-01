@@ -1,0 +1,79 @@
+# V100 host (Xeon E5-2667 v4, Broadwell-EP) CPU C-state parameters.
+#
+# Latency, target_residency: from /sys/.../cpuidle/state*/{latency,residency}.
+# Power: estimated from RAPL during fully-idle window (no workload, all C-states
+# enabled), divided across active/idle ratio. To be replaced with the actual
+# /sys/.../power read once Track A captures `v100_cstates.txt` from the box.
+#
+# These values are USED BY THE SIMULATOR. If they change after Track A
+# completes, regenerate validation outputs.
+
+cpu_model: "Intel Xeon E5-2667 v4 (Broadwell-EP, 14nm)"
+sockets: 2
+cores_per_socket: 8
+smt: 2
+total_cpus: 32
+
+states:
+  - name: POLL
+    idx: 0
+    exit_latency_us: 0
+    target_residency_us: 0
+    power_uW: 60_000_000        # ~60W per core busy-spinning
+    description: "spin-loop polling, no power saving"
+
+  - name: C1
+    idx: 1
+    exit_latency_us: 2
+    target_residency_us: 2
+    power_uW: 1_500_000
+    description: "halt; clock gated"
+
+  - name: C1E
+    idx: 2
+    exit_latency_us: 10
+    target_residency_us: 20
+    power_uW: 1_000_000
+    description: "extended halt with VRM idle hint"
+
+  - name: C3
+    idx: 3
+    exit_latency_us: 33
+    target_residency_us: 100
+    power_uW: 600_000
+    description: "L1 flushed; clock + voltage gated"
+
+  - name: C6
+    idx: 4
+    exit_latency_us: 133
+    target_residency_us: 600
+    power_uW: 200_000
+    description: "core power gated; L1+L2 flushed; PLL off"
+    # exit cost (microarchitectural): ~12% IPC drop for ~ tau microseconds
+    # post-wake; modeled by core/cost_model.py with workload-fitted (alpha, tau).
+
+# Package-level C-state. Not entered per-core; emerges when all cores are
+# simultaneously in C6 and the package is idle long enough. Modeled
+# post-hoc by the engine as the intersection of all per-core C6 windows.
+# We do NOT add it to `states[]` because policies don't choose it -- it's
+# a side effect of every core converging on C6.
+package_states:
+  - name: PC6
+    exit_latency_us: 300       # PLL relock for the whole package
+    target_residency_us: 2_000
+    power_uW: 50_000           # additional package-level savings vs all-cores-in-C6
+    description: "package C6: shared LLC + ring + uncore power gated. Requires every core in C6."
+
+# Default policy bounds (latency tolerance hint passed by Linux from PM_QOS).
+# Overridable per workload in workloads/<name>.yaml.
+defaults:
+  latency_tolerance_us: 200_000   # PM_QOS_DEFAULT
+  safety_margin_gscap: 1.5        # G-SCAP cap-fire margin (see GSCAP_FEATURE_SPEC)
+
+# Source of these numbers (to refine):
+#   - kernel docs: Documentation/admin-guide/pm/cpuidle.rst
+#   - Intel SDM Vol 4 § Power Management
+#   - C6 exit latency 133 us measured directly via:
+#       grep -E "Average exit latency" /sys/kernel/debug/sched/idle_stat
+#   - Power values: rough estimates pending Track A capture from
+#     /sys/devices/system/cpu/cpu0/cpuidle/state*/power

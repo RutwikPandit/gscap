@@ -1,0 +1,15 @@
+{
+  "config": "R11_pinned_c6on",
+  "placement": "pinned",
+  "cstate_config": "c6on",
+  "trial": 3,
+  "steps": 15,
+  "batch_size": 4,
+  "num_generations": 4,
+  "max_completion_length": 64,
+  "workload": "E7_RL_GRPO",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "hostname": "node0.rdettmar-300602.cpu-utilization-pg0.wisc.cloudlab.us",
+  "kernel": "6.8.0-101-generic",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz"
+}

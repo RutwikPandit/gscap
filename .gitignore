@@ -1,0 +1,70 @@
+# =============================================================================
+#  G-SCAP repo .gitignore
+# =============================================================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+
+# ----- Virtual environments -----
+.venv/
+venv/
+env/
+*_venv/
+gan_venv/
+rl_venv/
+vllm_venv/
+llm_profiling/
+
+# ----- Editor / OS noise -----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# ----- Local assistant state -----
+.claude/
+.cursor/
+
+# ----- Build artifacts -----
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+Report/Report.pdf
+
+# ----- Generated experiment outputs (regenerable from the code) -----
+gscap_sim/outputs/__pycache__/
+analysis_artifacts/
+
+# ----- Large generated traces, datasets, archives -----
+# Kernel ftrace dumps:
+*.dat
+# Bulk archives:
+*.tar.gz
+*.zip
+# CIFAR-10 dataset cache (public dataset):
+cifar-10-batches-py/
+cifar-10-python.tar.gz
+data_batch_*
+test_batch
+batches.meta
+
+# ----- Stale / superseded result files -----
+*.OLD.csv
+*.tmp
+*.bak
+*.orig

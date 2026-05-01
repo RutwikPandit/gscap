@@ -1,0 +1,14 @@
+{
+  "workload": "E7_RL_GRPO",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "steps": 15,
+  "batch_size": 4,
+  "num_generations": 4,
+  "max_completion_length": 64,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "device": "cuda",
+  "elapsed_s": 68.4601776599884,
+  "steps_per_s": 0.21910547872806296,
+  "timestamp": "2026-04-20T03:17:22.448260"
+}

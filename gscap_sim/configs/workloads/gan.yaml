@@ -1,0 +1,28 @@
+name: gan
+short_name: GAN
+description: "WGAN-GP on CIFAR-10, 5:1 D:G ratio. Tight CPU<->GPU sync windows."
+result_dirs:
+  c6on:  ["new_results/3workloads_20260420_015125/GAN_c6on_trial1",
+          "new_results/3workloads_20260420_015125/GAN_c6on_trial2",
+          "new_results/3workloads_20260420_015125/GAN_c6on_trial3"]
+  c6off: ["new_results/3workloads_20260420_015125/GAN_c6off_trial1",
+          "new_results/3workloads_20260420_015125/GAN_c6off_trial2",
+          "new_results/3workloads_20260420_015125/GAN_c6off_trial3"]
+
+# Initial cost-model guesses (refit by validate/fitting.py).
+# alpha_ipc_max is the *time-equivalent IPC-loss per exit* coefficient
+# used as: penalty_us(exit) = alpha * state.exit_latency_us. NOT the max
+# instantaneous IPC drop -- that's much smaller integrated over the next
+# busy window. Fitted to match (c6on - c6off) measured runtime delta.
+cost_model:
+  alpha_ipc_max: 0.012
+  tau_us:       1500
+
+# Latency tolerance from PM_QOS for this workload (none)
+latency_tolerance_us: 200_000
+
+# GPU-sync event detection threshold (used by trace/synthesize.py)
+gpu_busy_threshold_pct: 5
+
+# Coupling class (informational; used in report figures)
+coupling: tight_sync

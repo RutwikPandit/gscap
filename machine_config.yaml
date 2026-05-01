@@ -1,0 +1,91 @@
+active_machine:
+  name: cloudlab_v100_c4130
+  provider: cloudlab
+  status: active
+  ssh_user: sorendu
+  host: c4130-110133.wisc.cloudlab.us
+  ssh_command: ssh sorendu@c4130-110133.wisc.cloudlab.us
+  full_hostname: node0.rdettmar-300602.cpu-utilization-pg0.wisc.cloudlab.us
+  last_verified: 2026-04-19
+
+  hardware:
+    cpu:
+      model: Intel Xeon E5-2667 v4 @ 3.20GHz
+      sockets: 2
+      cores_per_socket: 8
+      threads_per_core: 2
+      logical_cpus: 32
+      numa_node0_cpus: "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30"
+      numa_node1_cpus: "1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31"
+    memory_gb: 125
+    gpu:
+      count: 4
+      model: Tesla V100-SXM2-16GB
+      vram_gb: 16
+      tdp_w: 300
+      driver_version: "580.126.09"
+
+  kernel:
+    version: 6.8.0-101-generic
+    os: Ubuntu (SMP PREEMPT_DYNAMIC)
+
+  cpuidle:
+    governor: menu
+    driver: intel_idle
+    states:
+      POLL:  { latency_us: 0,   residency_us: 0,   disabled: false }
+      C1:    { latency_us: 2,   residency_us: 2,   disabled: false }
+      C1E:   { latency_us: 10,  residency_us: 20,  disabled: false }
+      C3:    { latency_us: 40,  residency_us: 100, disabled: true  }  # disabled in sysfs
+      C6:    { latency_us: 133, residency_us: 400, disabled: true  }  # disabled in sysfs
+
+  storage:
+    proj_path: /proj/cpu-utilization-PG0
+    proj_total_gb: 100
+    proj_used_gb: 48
+    proj_free_gb: 53
+    results_path: /proj/cpu-utilization-PG0/exp
+    user_home: /users/sorendu
+
+  venvs:
+    - /proj/cpu-utilization-PG0/rl_venv
+    - /proj/cpu-utilization-PG0/gan_venv
+    - /proj/cpu-utilization-PG0/gnn_venv
+    - /proj/cpu-utilization-PG0/gnn_venv_v2
+    - /proj/cpu-utilization-PG0/vllm_venv_v2
+
+  experiment_results_on_remote:
+    - /proj/cpu-utilization-PG0/exp/3workloads_20260416_235838   # GAN+GNN+vLLM 3-trial batch
+    - /proj/cpu-utilization-PG0/exp/rl_2x2_20260416_223938       # RL 2x2 factorial
+    - /proj/cpu-utilization-PG0/exp/rl_power_freq_20260416_232939 # RL power+freq monitoring
+    - /proj/cpu-utilization-PG0/exp/vllm_cstate_20260417_005722  # vLLM C-state experiment (run 1)
+    - /proj/cpu-utilization-PG0/exp/vllm_cstate_20260417_012611  # vLLM C-state experiment (run 2)
+
+  important_notes:
+    - C3 and C6 are BOTH disabled in sysfs (state disabled=1) — must enable before C-state experiments
+    - C6 latency on this machine is 133us / residency 400us (Broadwell-EP defaults, PC6 capable)
+    - NUMA layout is INTERLEAVED: even CPUs on node0, odd CPUs on node1 (NOT contiguous blocks)
+    - Pinning to socket-0: use taskset -c 0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30
+    - /proj is NFS-mounted network storage (survives reboots); /users/sorendu also NFS
+    - 18742_Profiler repo is cloned at /users/sorendu/18742_Profiler
+    - kernel 6.8 (newer than P100 nodes which used 5.15) — check intel_idle state names before running
+
+previous_machines:
+  - name: cloudlab_p100_110113
+    host: c240g5-110113.wisc.cloudlab.us
+    ssh_command: ssh sorendu@c240g5-110113.wisc.cloudlab.us
+    gpu: Tesla P100 PCIe 12GB
+    cpu: Intel Xeon Silver 4114 (40 threads)
+    notes: Used in earlier phases; may not be active
+
+  - name: cloudlab_p100_110103
+    host: c240g5-110103.wisc.cloudlab.us
+    gpu: Tesla P100 PCIe 12GB
+    cpu: Intel Xeon Silver 4114 (40 threads)
+    notes: Used for cstates_master experiments (April 13, 2026) — DLRM/BurstGPT/vLLM
+
+  - name: cloudlab_p100_110203
+    host: c240g5-110203.wisc.cloudlab.us
+    gpu: Tesla P100 PCIe 12GB
+    cpu: Intel Xeon Silver 4114 (40 threads)
+    notes: Used for non-ML workloads (Memcached, Redis, DLRM sweeps)

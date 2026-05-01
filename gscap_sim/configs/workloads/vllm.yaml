@@ -1,0 +1,20 @@
+name: vllm
+short_name: vLLM
+description: "vLLM TinyLlama-1.1B inference, 275 concurrent requests, XFORMERS attention."
+result_dirs:
+  c6on:  ["new_results/vllm_cstate_20260420_033441/VLLM_c6on_trial1",
+          "new_results/vllm_cstate_20260420_033441/VLLM_c6on_trial2",
+          "new_results/vllm_cstate_20260420_033441/VLLM_c6on_trial3"]
+  c6off: ["new_results/vllm_cstate_20260420_033441/VLLM_c6off_trial1",
+          "new_results/vllm_cstate_20260420_033441/VLLM_c6off_trial2",
+          "new_results/vllm_cstate_20260420_033441/VLLM_c6off_trial3"]
+
+# vLLM is GPU-bound; menu's prediction is correct most of the time;
+# tiny IPC penalty
+cost_model:
+  alpha_ipc_max: 0.001
+  tau_us:       2500
+
+latency_tolerance_us: 200_000
+gpu_busy_threshold_pct: 5
+coupling: gpu_bound

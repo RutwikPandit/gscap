@@ -1,0 +1,25 @@
+name: rl
+short_name: RL
+description: "TinyLlama-1.1B + GRPO + LoRA r=16, 15 steps, 4 generations. Batched."
+# 2x2 grid: {default, pinned} x {c6off, c6on}, 3 trials each
+result_dirs:
+  c6on:  ["new_results/rl_2x2_20260420_031555/R01_default_c6on_trial1",
+          "new_results/rl_2x2_20260420_031555/R01_default_c6on_trial2",
+          "new_results/rl_2x2_20260420_031555/R01_default_c6on_trial3"]
+  c6off: ["new_results/rl_2x2_20260420_031555/R00_default_c6off_trial1",
+          "new_results/rl_2x2_20260420_031555/R00_default_c6off_trial2",
+          "new_results/rl_2x2_20260420_031555/R00_default_c6off_trial3"]
+  c6on_pinned:  ["new_results/rl_2x2_20260420_031555/R11_pinned_c6on_trial1",
+                 "new_results/rl_2x2_20260420_031555/R11_pinned_c6on_trial2",
+                 "new_results/rl_2x2_20260420_031555/R11_pinned_c6on_trial3"]
+  c6off_pinned: ["new_results/rl_2x2_20260420_031555/R10_pinned_c6off_trial1",
+                 "new_results/rl_2x2_20260420_031555/R10_pinned_c6off_trial2",
+                 "new_results/rl_2x2_20260420_031555/R10_pinned_c6off_trial3"]
+
+cost_model:
+  alpha_ipc_max: 0.002
+  tau_us:       2000
+
+latency_tolerance_us: 200_000
+gpu_busy_threshold_pct: 5
+coupling: batched_orchestration

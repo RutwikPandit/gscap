@@ -1,0 +1,219 @@
+{
+  "GAN": {
+    "n_trials": 3,
+    "runtime": {
+      "off_mean": 36.93333333333334,
+      "off_sd": 0.3055050463303898,
+      "off_trials": [
+        37.0,
+        36.6,
+        37.2
+      ],
+      "on_mean": 38.300000000000004,
+      "on_sd": 0.3000000000000007,
+      "on_trials": [
+        38.6,
+        38.0,
+        38.3
+      ],
+      "delta_s": -1.3666666666666671,
+      "delta_pct": -3.700361010830326,
+      "t_stat": -5.528438872198577,
+      "p_value": 0.0600482273368775,
+      "cohens_d": 4.513951437018071,
+      "significant": false
+    },
+    "rapl": {
+      "pkg_off_w": 89.12389799114364,
+      "pkg_on_w": 77.04559934139905,
+      "dram_off_w": 10.256948129807425,
+      "dram_on_w": 10.24200769110485,
+      "uncore_off_w": null,
+      "uncore_on_w": null
+    },
+    "gpu": {
+      "power_off_w": 62.19717572082801,
+      "power_on_w": 61.41802431340319,
+      "sm_off_mhz": 361.0591628906704,
+      "sm_on_mhz": 353.4955824943497,
+      "temp_off_c": 34.23860452732273,
+      "temp_on_c": 34.17513868913088,
+      "temp_mem_off_c": 31.793640012005728,
+      "temp_mem_on_c": 31.74157591945757,
+      "util_off_pct": 13.079283674141204,
+      "util_on_pct": 12.679059653448393,
+      "mem_off_mhz": 877.0,
+      "mem_on_mhz": 877.0
+    },
+    "cstate": {
+      "C6_off_pct": 0.9099210994324677,
+      "C6_on_pct": 92.00684039834363,
+      "C1E_off_pct": 97.45096631010482,
+      "C1E_on_pct": 0.9416300247833709
+    },
+    "tma": {
+      "ipc_off": 0.8121426848677636,
+      "ipc_on": 0.7107949475964496,
+      "frontend_off_pct": 42.68437544860071,
+      "frontend_on_pct": 40.79321440072602,
+      "backend_off_pct": 29.413244245834672,
+      "backend_on_pct": 33.067372505757056,
+      "retiring_off_pct": 22.367334098344532,
+      "retiring_on_pct": 20.330427369078105,
+      "mem_stall_off_pct": 27.713175096389165,
+      "mem_stall_on_pct": 27.77829552415334,
+      "llc_miss_off": 6275765.045045045,
+      "llc_miss_on": 5956445.382816014
+    },
+    "miss_rate": {
+      "qualifying_off_pct": null,
+      "missed_off_pct": null,
+      "c1e_avg_us": null,
+      "c1e_max_us": null,
+      "c6_false_entry_pct": null,
+      "c6_avg_us": null
+    }
+  },
+  "GNN": {
+    "n_trials": 3,
+    "runtime": {
+      "off_mean": 233.73333333333335,
+      "off_sd": 7.139561144309463,
+      "off_trials": [
+        240.4,
+        234.6,
+        226.2
+      ],
+      "on_mean": 241.73333333333335,
+      "on_sd": 11.971772355559274,
+      "on_trials": [
+        254.7,
+        231.1,
+        239.4
+      ],
+      "delta_s": -8.0,
+      "delta_pct": -3.4227039361095266,
+      "t_stat": -0.994072224697676,
+      "p_value": 0.38380714183677783,
+      "cohens_d": 0.8116565726608707,
+      "significant": false
+    },
+    "rapl": {
+      "pkg_off_w": 102.42468157238314,
+      "pkg_on_w": 88.68496758547701,
+      "dram_off_w": 11.27345646586938,
+      "dram_on_w": 11.24583195869428,
+      "uncore_off_w": null,
+      "uncore_on_w": null
+    },
+    "gpu": {
+      "power_off_w": 49.4926835015157,
+      "power_on_w": 49.126445748779496,
+      "sm_off_mhz": 457.1952574697116,
+      "sm_on_mhz": 456.17874148899017,
+      "temp_off_c": 34.400765034482795,
+      "temp_on_c": 34.39969961936176,
+      "temp_mem_off_c": 32.3314197974881,
+      "temp_mem_on_c": 32.30240438162871,
+      "util_off_pct": 2.5414422366933036,
+      "util_on_pct": 2.450283534008247,
+      "mem_off_mhz": 877.0,
+      "mem_on_mhz": 877.0
+    },
+    "cstate": {
+      "C6_off_pct": 0.0,
+      "C6_on_pct": 95.23831253424385,
+      "C1E_off_pct": 99.94105298674043,
+      "C1E_on_pct": 0.2876509433593755
+    },
+    "tma": {
+      "ipc_off": 0.8120158104476394,
+      "ipc_on": 0.749073877844288,
+      "frontend_off_pct": 28.83532463842016,
+      "frontend_on_pct": 28.96392182150098,
+      "backend_off_pct": 45.882452258409195,
+      "backend_on_pct": 46.651683488564764,
+      "retiring_off_pct": 22.251562779248687,
+      "retiring_on_pct": 21.068582078459176,
+      "mem_stall_off_pct": 39.86870391429889,
+      "mem_stall_on_pct": 38.997963790315914,
+      "llc_miss_off": 69242797.08529794,
+      "llc_miss_on": 67383822.8504412
+    },
+    "miss_rate": {
+      "qualifying_off_pct": null,
+      "missed_off_pct": null,
+      "c1e_avg_us": null,
+      "c1e_max_us": null,
+      "c6_false_entry_pct": null,
+      "c6_avg_us": null
+    }
+  },
+  "VLLM": {
+    "n_trials": 3,
+    "runtime": {
+      "off_mean": 0,
+      "off_sd": 0.0,
+      "off_trials": [],
+      "on_mean": 0,
+      "on_sd": 0.0,
+      "on_trials": [],
+      "delta_s": 0,
+      "delta_pct": 0,
+      "t_stat": 0,
+      "p_value": 1.0,
+      "cohens_d": 0.0,
+      "significant": false
+    },
+    "rapl": {
+      "pkg_off_w": null,
+      "pkg_on_w": null,
+      "dram_off_w": null,
+      "dram_on_w": null,
+      "uncore_off_w": null,
+      "uncore_on_w": null
+    },
+    "gpu": {
+      "power_off_w": null,
+      "power_on_w": null,
+      "sm_off_mhz": null,
+      "sm_on_mhz": null,
+      "temp_off_c": null,
+      "temp_on_c": null,
+      "temp_mem_off_c": null,
+      "temp_mem_on_c": null,
+      "util_off_pct": null,
+      "util_on_pct": null,
+      "mem_off_mhz": null,
+      "mem_on_mhz": null
+    },
+    "cstate": {
+      "C6_off_pct": 0.0,
+      "C6_on_pct": 0.0,
+      "C1E_off_pct": 0.0,
+      "C1E_on_pct": 0.0
+    },
+    "tma": {
+      "ipc_off": null,
+      "ipc_on": null,
+      "frontend_off_pct": null,
+      "frontend_on_pct": null,
+      "backend_off_pct": null,
+      "backend_on_pct": null,
+      "retiring_off_pct": null,
+      "retiring_on_pct": null,
+      "mem_stall_off_pct": null,
+      "mem_stall_on_pct": null,
+      "llc_miss_off": null,
+      "llc_miss_on": null
+    },
+    "miss_rate": {
+      "qualifying_off_pct": null,
+      "missed_off_pct": null,
+      "c1e_avg_us": null,
+      "c1e_max_us": null,
+      "c6_false_entry_pct": null,
+      "c6_avg_us": null
+    }
+  }
+}

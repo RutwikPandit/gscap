@@ -1,0 +1,46 @@
+# V100-host (Xeon E5-2667 v4) cpufreq parameters used by core/pstates.py.
+#
+# Frequency table from /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies.
+# Min/max from cpuinfo_min_freq / cpuinfo_max_freq.
+# Power-vs-freq model is a quadratic fit P(f) = a + b*f + c*f^2 estimated from
+# RAPL deltas vs governor in the existing 3workloads_* runs. Coefficients to be
+# refit when P-state data lands.
+
+driver: "intel_pstate"          # confirm via cat /sys/.../scaling_driver
+governors: ["performance", "powersave", "schedutil", "ondemand"]
+
+freq_khz_min: 1_200_000
+freq_khz_max: 3_200_000         # max turbo on 8-core E5-2667 v4
+turbo_enabled: true
+
+# Discrete steps (placeholder; refit from cpuinfo_cur_freq sweep)
+freq_table_khz:
+  - 1_200_000
+  - 1_600_000
+  - 2_000_000
+  - 2_400_000
+  - 2_800_000
+  - 3_200_000
+
+# Quadratic power model (per CPU package): P_pkg(f_khz) = a + b*f + c*f^2
+# Initial estimates fit from c6on/c6off RAPL means in:
+#   new_results/3workloads_20260420_015125/{GAN,GNN,VLLM}_*_trial*/rapl_trace.txt
+# Will refit per workload in validate/fitting.py
+power_model:
+  a_W:  20.0     # static
+  b_W_per_GHz: 8.0
+  c_W_per_GHz2: 1.5
+
+# Governor-specific behavior model (used when policy = the named governor).
+governor_behavior:
+  performance:
+    target_pct: 100
+  powersave:
+    target_pct: 0
+  schedutil:
+    target_util_threshold_pct: 80
+    upscale_factor: 1.25
+    downscale_factor: 0.80
+  ondemand:
+    sampling_us: 10_000
+    up_threshold_pct: 80

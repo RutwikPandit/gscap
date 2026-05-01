@@ -1,0 +1,47 @@
+/proj/cpu-utilization-PG0/gnn_venv_v2/lib/python3.12/site-packages/ogb/nodeproppred/dataset_pyg.py:91: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  train_idx = torch.from_numpy(pd.read_csv(osp.join(path, 'train.csv.gz'), compression='gzip', header = None).values.T[0]).to(torch.long)
+/proj/cpu-utilization-PG0/gnn_venv_v2/lib/python3.12/site-packages/torch_geometric/loader/neighbor_loader.py:229: UserWarning: Using 'NeighborSampler' without a 'pyg-lib' installation is deprecated and will be removed soon. Please install 'pyg-lib' for accelerated neighborhood sampling
+  neighbor_sampler = NeighborSampler(
+Device: cuda
+  GPU: Tesla V100-SXM2-16GB
+  CUDA: 12.4
+
+Loading ogbn-products from /proj/cpu-utilization-PG0/datasets ...
+  Nodes: 2,449,029
+  Edges: 123,718,280
+  Node features: torch.Size([2449029, 100])
+  Classes: 47
+  Train nodes: 196,615
+  Val nodes:   39,323
+  Test nodes:  2,213,091
+
+Model: GraphSAGE (3 layers, 256 hidden)
+  Parameters: 206,895
+  Fan-out: [15, 10, 5]
+
+Training for 2 epochs ...
+  batch_size=1024, num_workers=4, prefetch=2, pin_memory=True
+
+Epoch 1/2
+  step   25 | loss 0.8899 | step_time 24.4ms | avg_step_time 40.7ms | nodes 25600
+  step   50 | loss 0.5970 | step_time 23.9ms | avg_step_time 28.6ms | nodes 51200
+  step   75 | loss 0.4488 | step_time 24.3ms | avg_step_time 24.1ms | nodes 76800
+  step  100 | loss 0.4216 | step_time 23.3ms | avg_step_time 23.7ms | nodes 102400
+  train_loss=0.8410 | train_acc=0.7838 | val_acc=0.8770
+  steps=100 | epoch_wall=56.5s | step_mean=29.3ms | step_std=43.1ms | step_CV=1.473
+
+Epoch 2/2
+  step   25 | loss 0.4881 | step_time 23.3ms | avg_step_time 24.1ms | nodes 25600
+  step   50 | loss 0.4199 | step_time 26.2ms | avg_step_time 24.3ms | nodes 51200
+  step   75 | loss 0.4530 | step_time 25.5ms | avg_step_time 23.8ms | nodes 76800
+  step  100 | loss 0.3802 | step_time 22.8ms | avg_step_time 24.1ms | nodes 102400
+  train_loss=0.4325 | train_acc=0.8835 | val_acc=0.8886
+  steps=100 | epoch_wall=64.8s | step_mean=24.1ms | step_std=2.0ms | step_CV=0.084
+
+Total training time: 188.5s
+Summary saved to /proj/cpu-utilization-PG0/exp/3workloads_20260420_015125/GNN_c6off_trial2/gnn_output/summary.json
+Step times saved to /proj/cpu-utilization-PG0/exp/3workloads_20260420_015125/GNN_c6off_trial2/gnn_output/step_times_ms.json
+Step timestamps saved to /proj/cpu-utilization-PG0/exp/3workloads_20260420_015125/GNN_c6off_trial2/gnn_output/step_timestamps.json
+
+Done.
+Overall step CV=1.145 (high CV = irregular = governor stress)

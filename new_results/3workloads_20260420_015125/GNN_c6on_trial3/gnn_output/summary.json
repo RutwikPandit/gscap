@@ -1,0 +1,50 @@
+{
+  "experiment": "E10",
+  "workload": "GraphSAGE_ogbn-products",
+  "args": {
+    "dataset_root": "/proj/cpu-utilization-PG0/datasets",
+    "hidden_channels": 256,
+    "num_layers": 3,
+    "num_neighbors": "15,10,5",
+    "batch_size": 1024,
+    "num_workers": 4,
+    "prefetch": 2,
+    "lr": 0.003,
+    "dropout": 0.5,
+    "epochs": 2,
+    "max_steps_per_epoch": 100,
+    "eval_every": 1,
+    "log_interval": 25,
+    "output_dir": "/proj/cpu-utilization-PG0/exp/3workloads_20260420_015125/GNN_c6on_trial3/gnn_output",
+    "no_pin_memory": false
+  },
+  "total_time_s": 193.0500466823578,
+  "total_steps": 200,
+  "step_time_mean_ms": 25.745877484441735,
+  "step_time_std_ms": 28.658709717544866,
+  "step_time_cv": 1.1131378114753852,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8650312358140946,
+      "train_acc": 0.78060546875,
+      "val_acc": 0.8741449024743788,
+      "epoch_wall_s": 59.264206647872925,
+      "step_mean_ms": 27.53010339103639,
+      "step_std_ms": 40.54572905468212,
+      "step_cv": 1.4727779434305912,
+      "num_steps": 100
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.44008350163698196,
+      "train_acc": 0.880615234375,
+      "val_acc": 0.888869109681357,
+      "epoch_wall_s": 59.57892465591431,
+      "step_mean_ms": 23.96165157784708,
+      "step_std_ms": 0.7430225065530496,
+      "step_cv": 0.031008818575760676,
+      "num_steps": 100
+    }
+  ]
+}

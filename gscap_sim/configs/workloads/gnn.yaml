@@ -1,0 +1,18 @@
+name: gnn
+short_name: GNN
+description: "GraphSAGE on ogbn-products, fan-out 15-10-5. Sparse memory + frequent CPU<->GPU sync."
+result_dirs:
+  c6on:  ["new_results/3workloads_20260420_015125/GNN_c6on_trial1",
+          "new_results/3workloads_20260420_015125/GNN_c6on_trial2",
+          "new_results/3workloads_20260420_015125/GNN_c6on_trial3"]
+  c6off: ["new_results/3workloads_20260420_015125/GNN_c6off_trial1",
+          "new_results/3workloads_20260420_015125/GNN_c6off_trial2",
+          "new_results/3workloads_20260420_015125/GNN_c6off_trial3"]
+
+cost_model:
+  alpha_ipc_max: 0.007
+  tau_us:       1500
+
+latency_tolerance_us: 200_000
+gpu_busy_threshold_pct: 5
+coupling: sparse_memory
